@@ -2,7 +2,7 @@ const mongoose = require('mongoose')
 
 const connectDB = async () =>{
     try{
-        await mongoose.connect(DatabaseURI);
+        await mongoose.connect("DatabaseURI");
         console.log("✅ MongoDB Connected")
     }
     catch(err){
