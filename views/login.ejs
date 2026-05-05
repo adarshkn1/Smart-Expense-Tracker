@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/style.css">
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 flex items-center min-h-screen justify-center bg-zinc-800">
+
+<div class="flex flex-col items-center justify-center bg-zinc-800/50 backdrop-blur-xl text-white w-11/12 sm:w-96 p-8 rounded-2xl shoadow-2xl border border-white/10">
+  <h2 class="text-4xl font-bold text-center mb-6 tracking-wide">Login 🔐</h2>
+
+  <% if (error) { %>
+    <p class="bg-red-500/20 text-red-300 border border-red-400/30 p-2 text-sm rounded-lg mb-4 text-center"><%= error %></p>
+  <% } %>
+
+  <form action="/login" method="POST" class="flex flex-col gap-4">
+    <input name="email" class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-400" type="email" placeholder="Enter Email" required>
+    <input name="password"  class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-400" type="password" placeholder="Enter Password" required>
+    <button type="submit" class="bg-purple-600 hover:bg-purple-700 transition-all duration-300 p-3 rounded-xl font-semibold shadow-lg hover:scale-105 active:scale-95">Login</button>
+  </form>
+
+  <p class="mt-5 text-center text-gray-400">Don't have an account? <a href="/signup" class="text-purple-400 hover:text-purple-300 underline">Signup</a></p>
+</div>
+
+</body>
+</html>

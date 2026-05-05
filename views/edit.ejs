@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Expense</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 flex items-center justify-center min-h-screen">
+    
+    <div class="flex flex-col items-center bg-zinc-800/50 backdrop-blur-xl text-white w-11/12 sm:w-96 p-8 rounded-2xl shadow-2xl border border-white/10">
+
+    <h2  class="text-3xl font-bold text-center mb-6 tracking-wide">
+        Edit Expense ✏️
+    </h2>
+
+    <form action="/edit-expense/<%= expense._id %>" 
+        method="POST" 
+        class="flex flex-col gap-4 w-full">
+
+        <input 
+        type="number" 
+        class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-400" 
+        name="amount" 
+        value="<%= expense.amount %>" 
+        required
+        >
+
+        <input 
+        type="text" 
+        class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-400" 
+        name="category" 
+        value="<%= expense.category %>" 
+        required
+        >
+
+        <input 
+        type="text" 
+        class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-400" 
+        name="note" 
+        value="<%= expense.note %>" 
+        required
+        >
+
+        <button 
+        type="submit"  
+        class="bg-purple-600 hover:bg-purple-700 transition-all duration-300 p-3 rounded-xl font-semibold shadow-lg hover:scale-105 active:scale-95">
+        Update
+        </button>
+
+    </form> 
+
+    <a 
+        href="/dashboard" 
+        class="mt-5 text-purple-400 hover:text-purple-300 underline">
+        Back To DashBoard
+    </a>
+
+    </div>
+
+</body>
+</html>

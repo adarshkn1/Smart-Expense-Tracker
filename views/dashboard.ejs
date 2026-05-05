@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-900 min-h-screen text-white p-6">
+
+<div class="max-w-4xl mx-auto">
+
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-3xl font-bold">Your Expenses 💸</h2>
+
+    <a href="/logout"
+      class="bg-red-500 hover:bg-red-600 transition-all duration-300 px-4 py-2 rounded-lg shadow-md font-semibold">
+      Logout
+    </a>
+  </div>
+
+  <!-- Add Expense Form -->
+  <div class="bg-zinc-800/50 backdrop-blur-xl p-6 rounded-2xl shadow-xl border border-white/10 mb-8">
+    <h3 class="text-xl font-semibold mb-4">Add New Expense ➕</h3>
+
+    <form action="/add-expense" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <input name="amount" type="number" placeholder="Amount" required
+        class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
+
+      <input name="category" type="text" placeholder="Category" required
+        class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
+
+      <input name="note" type="text" placeholder="Note" required
+        class="p-3 bg-zinc-700 text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500">
+
+      <button type="submit"
+        class="bg-purple-600 hover:bg-purple-700 transition-all duration-300 p-3 rounded-xl font-semibold shadow-lg hover:scale-105 active:scale-95 sm:col-span-3">
+        Add Expense
+      </button>
+    </form>
+  </div>
+
+  <!-- Expense List -->
+  <h3 class="text-xl font-semibold mb-3">Expense List 📋</h3>
+
+  <div class="overflow-auto rounded-xl">
+    <table class="w-full text-left bg-zinc-800/40 backdrop-blur-xl border border-white/10 rounded-xl">
+      <thead class="bg-zinc-800 text-purple-400">
+        <tr>
+          <th class="p-3">Amount</th>
+          <th class="p-3">Category</th>
+          <th class="p-3">Note</th>
+          <th class="p-3">Date</th>
+          <th class="p-3">Edit</th>
+          <th class="p-3">Delete</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% expenses.forEach(e => { %>
+        <tr class="border-b border-white/10 hover:bg-zinc-700/30 transition">
+          <td class="p-3">₹<%= e.amount %></td>
+          <td class="p-3"><%= e.category %></td>
+          <td class="p-3"><%= e.note %></td>
+          <td class="p-3"><%= e.date.toDateString() %></td>
+          <td class="p-3">
+            <a href="/edit-expense/<%= e._id %>" class="text-blue-400 hover:text-blue-300">✏ Edit</a>
+          </td>
+          <td class="p-3">
+            <a href="/delete-expense/<%= e._id %>" class="text-red-400 hover:text-red-300">🗑 Delete</a>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Total -->
+  <h2 class="text-2xl font-bold mt-8">
+    Total Spent: <span class="text-purple-400">₹<%= total %></span>
+  </h2>
+
+</div>
+
+</body>
+</html>
